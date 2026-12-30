@@ -1,4 +1,4 @@
-# 📖 Bible App
+# Bible App
 
 A cross-platform Bible application built with Flutter, powered by the [API.Bible](https://scripture.api.bible/) REST API. Browse multiple Bible translations, search for keywords across any version, and get a curated daily verse to start your day.
 
@@ -9,14 +9,14 @@ A cross-platform Bible application built with Flutter, powered by the [API.Bible
 
 ---
 
-## ✨ Features
+## Features
 
 - **Bible Reader** — Navigate books → chapters → verses, with previous and next chapter.
 - **Browse Bible Versions** — View a list of all available Bible translations from around the world, sorted alphabetically.
 - **Keyword Search** — Select a Bible version and search for any keyword. Results display the verse reference and text, with long-press to copy.
 - **Daily Verse** — A curated verse for each day of the month, fetched from the King James Version (KJV).
 
-## 🗺️ Planned Features
+## Planned Features
 
 - [ ] User Accounts — Authentication, personal preferences, and bookmarks
 - [ ] Favorite Verses — Save and organize your favorite passages
@@ -25,7 +25,7 @@ A cross-platform Bible application built with Flutter, powered by the [API.Bible
 
 ---
 
-## 🏗️ Architecture & Tech Stack
+## Architecture & Tech Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -57,7 +57,7 @@ test/                    # Cubit, repository and widget tests
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -91,7 +91,7 @@ test/                    # Cubit, repository and widget tests
 
 ---
 
-## 🧪 Tests
+## Tests
 
 Cubits, the repository and the reader page are covered with `bloc_test` and `mocktail`:
 
@@ -101,27 +101,17 @@ flutter test
 
 ---
 
-## 📚 What I'm Learning
-
-This project is a hands-on exercise in:
-
-- **State Management** — Managing async states (loading, success, error) with Cubit
-- **Clean Architecture** — Separating UI, business logic, and data layers
-- **API Integration** — Consuming RESTful APIs with proper error handling
-- **Dart Concurrency** — Using Isolates for heavy computation off the main thread
-- **Flutter Best Practices** — Widget lifecycle, resource disposal, and type safety
-
----
-
-## 🛠️ Built With
+## Built With
 
 - [Flutter](https://flutter.dev/) — UI toolkit for cross-platform apps
 - [flutter_bloc](https://pub.dev/packages/flutter_bloc) — State management
 - [http](https://pub.dev/packages/http) — HTTP client
 - [API.Bible](https://scripture.api.bible/) — Bible data API
 
+Built with help from AI.
+
 ---
 
-## 📄 License
+## License
 
 This project is for personal and educational purposes.
