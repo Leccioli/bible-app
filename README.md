@@ -11,13 +11,13 @@ A cross-platform Bible application built with Flutter, powered by the [API.Bible
 
 ## ✨ Features
 
+- **Bible Reader** — Navigate books → chapters → verses, with previous and next chapter.
 - **Browse Bible Versions** — View a list of all available Bible translations from around the world, sorted alphabetically.
 - **Keyword Search** — Select a Bible version and search for any keyword. Results display the verse reference and text, with long-press to copy.
 - **Daily Verse** — A curated verse for each day of the month, fetched from the King James Version (KJV).
 
 ## 🗺️ Planned Features
 
-- [ ] Bible Reader — Navigate books → chapters → verses and read the Bible in-app
 - [ ] User Accounts — Authentication, personal preferences, and bookmarks
 - [ ] Favorite Verses — Save and organize your favorite passages
 - [ ] Offline Support — Cache previously read content for offline access
@@ -39,25 +39,20 @@ A cross-platform Bible application built with Flutter, powered by the [API.Bible
 
 ```
 lib/
-├── main.dart                  # App entry point & BlocProvider setup
-├── cubits/                    # State management (Cubit + States)
-│   ├── bible_cubit.dart
-│   ├── bible_state.dart
-│   ├── daily_verse_cubit.dart
-│   ├── daily_verse_state.dart
-│   ├── search_cubit.dart
-│   └── search_state.dart
-├── data/                      # Data layer (API client, models, constants)
+├── main.dart            # Entry point, Firebase init and providers
+├── core/                # Constants
+├── cubits/              # State management, one folder per feature
+│   ├── bible/
+│   ├── daily_verse/
+│   ├── reader/
+│   └── search/
+├── data/
 │   ├── bible_api_client.dart
-│   ├── daily_verses.dart
-│   ├── secrets.dart           # API key (git-ignored)
-│   └── models/
-│       └── bible.dart
-└── ui/                        # Presentation layer (screens)
-    ├── home_page.dart
-    ├── bibles_page.dart
-    ├── search_page.dart
-    └── daily_verse_page.dart
+│   ├── models/
+│   ├── repositories/    # Single access point to the data
+│   └── secrets.dart     # API key (git-ignored)
+└── ui/                  # Pages
+test/                    # Cubit, repository and widget tests
 ```
 
 ---
@@ -93,6 +88,16 @@ lib/
    ```bash
    flutter run
    ```
+
+---
+
+## 🧪 Tests
+
+Cubits, the repository and the reader page are covered with `bloc_test` and `mocktail`:
+
+```bash
+flutter test
+```
 
 ---
 
