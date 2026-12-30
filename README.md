@@ -68,8 +68,8 @@ test/                    # Cubit, repository and widget tests
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Leccioli/bible.git
-   cd bible
+   git clone https://github.com/Leccioli/bible-app.git
+   cd bible-app
    ```
 
 2. **Add your API key**

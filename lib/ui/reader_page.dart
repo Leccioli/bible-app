@@ -64,6 +64,8 @@ class ReaderPage extends StatelessWidget {
                         fontSize: FontSize.smaller,
                         fontWeight: FontWeight.w700,
                         color: Theme.of(context).colorScheme.primary,
+                        // flutter_html ignores padding on inline elements.
+                        display: Display.inlineBlock,
                         padding: HtmlPaddings.only(right: 6),
                       ),
                     },
