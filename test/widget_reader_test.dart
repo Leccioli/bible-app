@@ -4,6 +4,7 @@ import 'package:bible/data/models/chapter.dart';
 import 'package:bible/data/repositories/bible_repository.dart';
 import 'package:bible/ui/reader_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,6 +71,36 @@ void main() {
       expect(find.text('Genesis 1'), findsWidgets);
 
       expect(find.text('No chapter loaded'), findsNothing);
+    });
+
+    testWidgets('keeps a space between the verse number and the text', (
+      WidgetTester tester,
+    ) async {
+      cubit.emit(const ReaderState(currentChapter: chapter));
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<ReaderCubit>.value(
+            value: cubit,
+            child: const ReaderPage(),
+          ),
+        ),
+      );
+
+      final number = find.text('1', findRichText: true);
+      final verse = tester.renderObject<RenderParagraph>(
+        find.textContaining('In the beginning', findRichText: true).last,
+      );
+      final text = verse.text.toPlainText();
+      final start = text.indexOf('In the beginning');
+      final firstLetter = verse
+          .getBoxesForSelection(
+            TextSelection(baseOffset: start, extentOffset: start + 1),
+          )
+          .first;
+      final textLeft = verse.localToGlobal(Offset(firstLetter.left, 0)).dx;
+
+      expect(textLeft - tester.getRect(number).right, greaterThanOrEqualTo(6));
     });
 
     testWidgets('Next button is disabled when nextChapterId is null', (
